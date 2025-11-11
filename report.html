@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Student Report</title>
+</head>
+<body>
+    <h1>All Student Reports</h1>
+    <table border="1">
+        <tr>
+            <th>UID</th>
+            <th>Name</th>
+            <th>Subjects & Grades</th>
+        </tr>
+        <tr th:each="student : ${students}">
+            <td th:text="${student.id}"></td>
+            <td th:text="${student.name}"></td>
+            <td>
+                <ul>
+                    <li th:each="res : ${student.results}"
+                        th:text="${res.subject + ' - ' + res.grade}"></li>
+                </ul>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

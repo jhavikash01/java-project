@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>School Result Portal</title>
+</head>
+<body>
+
+    <h2>Add Student & Grades</h2>
+    <form th:action="@{/students/save}" th:object="${student}" method="post">
+        UID: <input type="text" th:field="*{id}" required/><br/>
+        Name: <input type="text" th:field="*{name}" required/><br/><br/>
+
+        <!-- 5 subjects and grades -->
+        <div th:each="i : ${#numbers.sequence(0, 4)}">
+            Subject <span th:text="${i + 1}"/>:
+            <input type="text" th:name="'results[' + ${i} + '].subject'" />
+            Grade <span th:text="${i + 1}"/>:
+            <input type="text" th:name="'results[' + ${i} + '].grade'" /><br/>
+        </div>
+
+        <br/>
+        <button type="submit">Save</button>
+    </form>
+
+    <hr/>
+
+    <h2>Student Reports</h2>
+    <table border="1">
+        <tr>
+            <th>UID</th>
+            <th>Name</th>
+            <th>Subjects & Grades</th>
+            <th>Actions</th>
+        </tr>
+        <tr th:each="student : ${students}">
+            <td th:text="${student.id}"></td>
+            <td th:text="${student.name}"></td>
+            <td>
+                <ul>
+                    <li th:each="res : ${student.results}"
+                        th:text="${res.subject + ' - ' + res.grade}"></li>
+                </ul>
+            </td>
+            <td>
+                <a th:href="@{'/students/report/' + ${student.id}}">View Report</a>
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>
